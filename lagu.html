@@ -1,0 +1,2624 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JKT48 Music</title>
+  <!-- remix icon -->
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet" />
+    <!-- font poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+ body { font-family: 'Poppins', sans-serif; margin: 0; background:#fafafa; scroll-behavior: smooth;}
+ /* navbar */
+.logo h1 {
+  color: #fefefe;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.logo span {
+  color: rebeccapurple;
+}
+.container {
+  width: 80%;
+  margin-inline: auto;
+}
+
+@media screen and (max-width: 992px) {
+  .container {
+    width: 90%;
+  }
+}
+
+.navbar {
+  padding: 20px 0px 10px 0px;
+}
+
+.navbar-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-box .menu {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar-box .menu li {
+  list-style-type: none;
+}
+
+.navbar-box .menu li a {
+  transition: all .2s ease-in-out;
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+.navbar-box .menu li a:hover {
+  border-bottom: 3px solid rebeccapurple;
+}
+
+.navbar-box .ri-menu-3-line {
+  display: none;
+  font-weight: bold;
+}
+@media (max-width: 476px) {
+  .navbar-box .menu h2 {
+    align-items: center;
+    display: block;
+    color: rebeccapurple;
+    font-size: 33px;
+  }
+}
+@media (min-width: 477px) {
+  .navbar-box .menu h2 {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-box .ri-menu-3-line {
+  display: block;
+  display: flex;
+  position: fixed;
+  top: 20px;
+  right: 14px;
+  z-index: 2;
+  background-color: rebeccapurple;
+  color: white;
+  border: none;
+  padding: 10px 10px;
+  font-size: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+  
+  .navbar-box .menu .ri-bar-chart-horizontal-line {
+    align-items: center;
+    font-weight: bold;
+    font-size: 33px;
+    margin-right: 15px;
+  }
+  .navbar-box .menu {
+   position: fixed;
+   z-index: 2;
+   top: -100%; 
+   left: 50%;
+   transform: translateX(-50%);
+   flex-direction: column;
+   text-align: center;
+   background-color: #f1f1f1; /* f1f1f1 */
+   width: 100%;
+   gap: 25px;
+   padding: 40px 0 40px 0;
+   transition: all 0.4s ease-in-out;
+   opacity: 0;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .navbar-box .menu.menu-active {
+    transition: all 0.5s ease-in-out;
+    top: -35px;
+    opacity: 1;
+  }
+  .navbar-box .menu li a {
+    width: 100%;
+    border-bottom: 4px solid rebeccapurple;
+    color: rebeccapurple;
+    font-weight: 800;
+    font-size: 20px;
+  }
+  .navbar-box .menu li a:hover {
+    color: white;
+    background-color: rebeccapurple;
+    border-radius: 10px;
+    padding: 0 180px;
+  }
+}
+/* navbar */
+/* scroll */
+.scroll-up {
+  position: fixed;
+  bottom: -50px;
+  right: 40px;
+  background-color: rebeccapurple;
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all .3s ease-in-out;
+}
+.scroll-up.scroll-active {
+  bottom: 40px;
+  opacity: 1;
+}
+.scroll-up:hover {
+  background-color: #662099;
+  box-shadow: 0 2px 5px #00000010;
+}
+.scroll-up a {
+  text-decoration: none;
+  color: white;
+}
+
+@media (max-width: 475px) {
+  .scroll-up {
+    right: 20px;
+  }
+  .scroll-up.scroll-active {
+    bottom: 20px;
+  }
+}
+/* scroll */
+/* search */
+.mini-search-popup {
+  position: fixed;
+  /* Desktop: 
+    Posisi tombol = bottom: 40px; height: 50px.
+    Posisi popup = 40px + 50px + 10px gap = 100px 
+  */
+  bottom: 100px; 
+  right: 40px;  /* Sejajarkan dengan tombol desktop (right: 40px) */
+  display: none;
+  z-index: 9998;
+  width: 260px; /* Lebar popup di desktop */
+  animation: slideUp 0.25s ease-out;
+}
+
+.mini-search-box {
+  width: 100%; /* Pastikan box mengisi popup */
+  box-sizing: border-box; /* Agar padding tidak merusak layout */
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.mini-search-box input {
+  width: 90%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+/* ... (style .mini-search-box input, #miniSearchResults, dll. tetap sama) ... */
+#miniSearchResults {
+  margin-top: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding-left: 0; /* Hapus padding default <ul> */
+  margin-bottom: 0; /* Hapus margin default <ul> */
+}
+
+#miniSearchResults li {
+  list-style: none;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  border-radius: 10px;
+  cursor: pointer;
+  /* Perbaikan dari kode sebelumnya: Tambahkan ini agar rapi */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* ... */
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Media Query untuk Mobile (<= 475px) 
+  Kita juga perbaiki ini agar lebih rapi 
+*/
+@media (max-width: 475px) {
+  .mini-search-popup {
+    /* Mobile: 
+      Posisi tombol = bottom: 20px; height: 50px.
+      Posisi popup = 20px + 50px + 10px gap = 80px 
+    */
+    bottom: 80px;
+    right: 20px;  /* Sejajarkan dengan tombol mobile (right: 20px) */
+    
+    /* Ganti width agar responsive, tidak keluar layar */
+    width: 250px;
+  }
+}
+@media (min-width: 675px) {
+  .mini-search-popup {
+    width: 450px;
+  }
+  #miniSearchResults {
+    max-height: 400px;
+  }
+}
+
+/* search */
+
+    .search-box { background:white; margin:15px; padding:12px; border-radius:12px; display:flex; gap:10px; align-items:center; }
+    .song-card { background:white; margin:15px; padding:12px; border-radius:14px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 5px #00000010; cursor:pointer; }
+    .song-card img { width:60px; height:60px; border-radius:8px; }
+    .song-info { flex-grow:1; font-family: 'Arial', sans-serif; }
+    .song-title { font-weight:bold; font-family: 'Arial', sans-serif; }
+    .arrow { font-size:22px; color:#d90000; }/* DETAIL PAGE */
+#detailPage { display:none; padding-bottom:30px; }
+.back { font-size:24px; align-items:center;  cursor:pointer; margin-right:10px; }
+.detail-header { background:rebeccapurple; color:white; padding:15px; display:flex; align-items:center; font-size:20px; }
+.cover-big { width:200px; border-radius:15px; display:block; margin:20px auto; }
+.center { text-align:center; }
+.audio-box { background:white; margin:15px; padding:20px; border-radius:16px; box-shadow:0 2px 5px #00000015; }
+.lyrics { background:white; margin:15px; padding:20px; border-radius:16px; line-height:1.6; }
+
+  </style>
+</head>
+<body id="search">
+  <!-- LIST PAGE -->
+  <div id="listPage">
+    <!-- navbar -->
+    <div class="navbar">
+      <div class="container">
+        <div class="navbar-box">
+          <div class="logo" data-aos="fade-right" data-aos-duration="800">
+            <h1>JKT<span>48</span></h1>
+          </div>
+          <ul class="menu">
+            <h2><i class="ri-bar-chart-horizontal-line"></i>Sidebar</h2>
+            <li>
+              <a href="main.html">Beranda</a>
+            </li>
+            <li>
+              <a href="news.html">News</a>
+            </li>
+            <li>
+              <a href="member.html">Member</a>
+            </li>
+            <li>
+              <a href="schedule.html">Schedule</a>
+            </li>
+            <li>
+              <a href="lagu.html">Music</a>
+            </li>
+            <li>
+              <a href="#kontak">Kontak</a>
+            </li>
+          </ul>
+          
+          <!-- hamburger -->
+          <i class="ri-menu-3-line ri-2x"></i>
+        </div>
+      </div>
+    </div>
+    <!-- navbar -->
+    
+<div class="search-box">
+  <i class="ri-search-line"></i><input id="searchInput" type="text" placeholder="Cari Judul Lagu atau Setlist..." style="border:none; outline:none; font-weight:bold; width:100%; font-size:15px;">
+</div>
+
+  <!-- scroll to top -->
+    <div class="scroll-up">
+      <a id="floatingSearch">
+        <i class="ri-search-2-line"></i>
+      </a>
+    </div>
+    <!-- scroll to top -->
+    
+    <!-- MINI SEARCH POPUP -->
+<div id="miniSearchPopup" class="mini-search-popup">
+  <div class="mini-search-box">
+    <input type="text" id="miniSearchInput" placeholder="Cari lagu..." />
+    <ul id="miniSearchResults"></ul>
+  </div>
+</div>
+     <!-- MINI SEARCH POPUP -->
+
+
+<div class="container" id="songList"></div>
+
+  </div>  <!-- DETAIL PAGE -->  <div id="detailPage">
+    <div class="detail-header">
+      <b><span class="back" onclick="backToList()">←</span> Detail Lagu</b>
+    </div>
+    <img id="dCover" class="cover-big">
+    <h2 id="dTitle" class="center"></h2>
+    <p id="dSetlist" class="center" style="color:#777"></p><div class="audio-box center">
+  <audio id="dAudio" controls style="width:100%"></audio>
+</div>
+
+<div class="lyrics">
+  <h3 style="color:#d90000">Lirik</h3>
+  <p id="dLyrics"></p>
+</div>
+  </div>
+  
+    
+  <script>
+const songs = [
+  {
+    id:1,
+    title:"Hari Pertama",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Shonichi.mp3",
+    lyrics:`Aku berdiri di atas
+    Panggung yang selalu ku dambakan
+    Di tengah eluan
+    Tepuk tangan dan juga semangat
+    
+    Dengan latihan yang ketat
+    Ku lampaui dinding diriku
+    Sambut hari ini
+    Tirai kesempatan pun terbuka
+    
+    Aku pun tidak menari sendiri
+    Ada hari ku nangis di jalan pulang
+    
+    Aku bernyanyi tanpa berpikir
+    Ada hariku hilang percaya diri
+    
+    Selalu sainganku terlihat seolah bersinar
+    
+    Impian ada di tengah peluh
+    Bagai bunga yang mekar secara perlahan
+    Usaha keras itu tak akan mengkhianati
+    
+    Impian ada di tengah peluh
+    Selalu menunggu agar ia menguncup
+    Suatu hari pasti sampai harapan terkabul
+    
+    Lampu sorot yang ternyata
+    Begitu terang seperti ini
+    Bagai malam panjang
+    Menjadi fajar mentari pagi
+    
+    Sudah pasti aku tidak
+    Mau kalah dari kakak kelasku
+    Kami ingin buat
+    Show diri kami sendiri
+    
+    Ada hariku menangis sedih
+    Saat ku libur karena ku cedera
+    Ada hariku sudah menyerah
+    Imbangi sekolah beserta latihan
+    Tapiku mendengar encore dari suatu tempat
+    
+    Impian setelah air mata
+    Bunga senyuman setelah tangis berhenti
+    Kuncup yang berusaha keras pun akan mekar
+    Impian setelah air mata
+    Ku percaya takkan kalah dari angin hujan
+    Sampai doaku mencapai langit cerah
+    
+    Penuh semangat mari menari
+    Penuh semangat mari bernyanyi
+    Tak lupakan tujuan awal
+    Kerahkan seluruh tenaga ooh!
+    
+    Impian ada di tengah peluh
+    Bagai bunga yang mekar secara perlahan
+    Usaha keras itu tak akan mengkhianati
+    Impian ada di tengah peluh
+    Selalu menunggu agar ia menguncup
+    Suatu hari pasti sampai harapan terkabul
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:2,
+    title:"Ekor Malaikat",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Ekor Malaikat.mp3",
+    lyrics:`Ku ingin hembuskan gelisah di dada dengan nafasku
+    Balon yang bulat kulepaskan dari tanganku
+    
+    Semakin tinggi rahasia terbang di langit biru
+    Ditiup angin entah kemana?
+    
+    Cinta
+    Bagaikan ekor malaikat yang nakal
+    Kabur dengan lembut tak tahu ke mana
+    Matahari yang kudambakan terlalu silau
+    Kar'nanya
+    Aku berpura-pura tidak suka dan aku pun menjadi bersikap dingin
+    Aku memandang dari kejauhan
+    Cinta tak berbalas hanya milikku
+    
+    Jika kau sadar akan pandanganku pada dirimu
+    Jantungku pun berdegup kencang dan akan meledak
+    
+    Mengapa perasaanku jadi berat begini?
+    Ku ingin bertanya pada awan putih
+    
+    Cinta
+    Bagaikan ekor malaikat yang plin-plan
+    Gerak ke sana sini susah kutangkap
+    Tak akan bisa atasi pada pengalaman pertama
+    Suatu hari
+    Arah angin akan berubah hingga kebetulan kau lihat ke sini
+    Ku 'kan menunggu di tempat ini hingga keajaiban munculnya pelangi
+    
+    Cinta
+    Bagaikan ekor malaikat yang nakal
+    Kabur dengan lembut tak tahu ke mana
+    Matahari yang kudambakan terlalu silau
+    Kar'nanya
+    Aku berpura-pura tidak suka dan aku pun menjadi bersikap dingin
+    Aku memandang dari kejauhan
+    Cinta tak berbalas hanya milikku
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:3,
+    title:"Jurus Rahasia Teleport",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Jurus Rahasia Teleport.mp3",
+    lyrics:`Jump! Jump! Jump! Jump!
+    Lawanlah daya tarik dari cinta
+    Jump! Jump! Jump!
+    Hatiku sedikit saja layangkanlah
+    Jump! Jump! Jump!
+    Terbangkanlah orang yang kusuka
+    
+    (Tolonglah teleport)
+    (Tolonglah teleport)
+    (必殺 teleport)
+    Jalan sekolah di pagi hari
+    Kalian yang di depanku (Hey boys!)
+    "Good morning" aku ucapkan
+    Aku agak dicuekin (Masa sih?)
+    
+    Ah, jika semua melihat (Uh!)
+    Laki-laki itu pemalu (Lucunya!)
+    Selalu pasang tatapan keren (Huu!)
+    
+    Hingga di angkasa sana, di kejauhan
+    Pertemuan antara kita berdua
+    Tempat yang tak ada siapa pun
+    必殺テレポート
+    
+    (Tolonglah teleport)
+    (Tolonglah teleport)
+    (必殺 teleport)
+    Walau kucoba melewatimu
+    Kau tampak tidak tertarik (Oh ya?)
+    Kau pun berpaling dan berbicara
+    Ayo lihat ke sini (Lihat ke sini!)
+    
+    Ah, jika saja aku bisa
+    Memakai satu kekuatan (Hoi!)
+    Dalam sekejap kau akan ku hapus
+    
+    Dirimu yang selama ini ada di situ
+    Mengapa hanya dalam sesaat
+    Ke tempat diriku berada?
+    必殺テレポート
+    
+    (Tolonglah teleport)
+    
+    Hingga di angkasa sana, di kejauhan
+    Pertemuan antara kita berdua
+    Tempat yang tak ada siapapun
+    必殺テレポート
+    
+    (Puruppupparurudaddaddaddira)
+    (Puruppupparurudaddaddaddira)
+    (Puruppupparurudaddaddaddira)
+    
+    Lawanlah daya tarik dari cinta
+    Jump! Jump! Jump!
+    Hatiku sedikit saja layangkanlah
+    Jump! Jump! Jump!
+    Terbangkanlah orang yang kusuka
+    Melanggar peraturan dari cinta
+    Jump! Jump! Jump!
+    Tak perlu pilih cara dapatkanlah
+    Jump! Jump! Jump!
+    Kudapatkan orang yang kusuka
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:4,
+    title:"Putri Duyung Yang Sedang Sedih",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Putri Duyung Yang Sedang Sedih.mp3",
+    lyrics:`Menjelang musim panas di pantai (di pantai)
+    Ombak yang menjatuhkan domino (wo-wo-wo-wo)
+    Di atas papan berdiri dirimu (dirimu)
+    Balik badan dan melompat
+    
+    Aku ditinggalkan di sini sendirian
+    Di pantai pasir putih
+    
+    Perasaan tidak enak, si putri duyung cinta
+    Padahal sudah lama tidak ke sini
+    Perasaan tidak enak, tapi tetap perhatikanku
+    Suara itu pun tak tersampaikan
+    Dasar sang matahari
+    
+    Di dalam ombak yang bergulung (yang bergulung)
+    Kau bungkukkan badan dan melewati (wo-wo-wo-wo)
+    Dirimu adalah penyihir laut (penyihir laut)
+    Ikan yang mendapat air
+    
+    Di sinar mentari, kurentangkan tanganku
+    Dan berlari mengejar
+    
+    Tak sanggup lagi menunggu kayuhan dari cintamu
+    Hanya hatiku mulai berenang
+    Tak sanggup lagi menunggu, ingin pergi ke dekatmu
+    Di atas pasir itu aku lemparkan
+    Celana jeans dan kemeja
+    Perasaan tidak enak, si putri duyung cinta
+    Padahal sudah lama tidak ke sini
+    Perasaan tidak enak, tapi tetap perhatikanku
+    Suara itu pun tak tersampaikan
+    Dasar sang matahari
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:5,
+    title:"Bersepeda Berdua",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Bersepeda Berdua.mp3",
+    lyrics:`Don't stop, jangan hentikan
+    My love, s'lama-lamanya
+    Tolong biarkanku lewat seperti ini
+    Go to, ke mana-mana
+    Heaven, bila denganmu
+    Kuingin terus berlari, 'cause I'm loving you
+    
+    Tanpa menoleh belakang
+    Ke bagian belakang sepeda
+    Yang kita naiki berdua
+    Aku diam-diam berbisik
+    
+    Ah, mungkin bagi dirimu
+    Hanya teman sekelas saja
+    Yang jalan pulangnya searah
+    Keberadaan yang seperti angin
+    Ah, yang selalu bercanda
+    Padahal kita s'lalu saling bicara
+    Mengapa hari ini
+    Cinta tak abadi yang berputar jauh
+    
+    Don't say, jangan katakan
+    Why not? Jawaban itu
+    Hingga suatu hari jadi kenangan
+    Be loved, sampai kapanpun
+    One way, dalam dadaku
+    Bersama dirimu saja, I'm so satisfied
+    
+    Dengan pikiran seenaknya
+    Tidaklah perlu imbalan
+    Kukayuh sepeda dan melaju
+    Karena di situ ada jalan
+    
+    Ah, mungkin bagi diriku
+    Dirimu yang berarti
+    Tidak menyadari apapun
+    Cinta tak berbalas dari belakang
+    Ah, langit di kala senja
+    Seperti mewarnai kota-kota
+    Terlalu sedih
+    Bayangan kita berdua menjadi satu
+    Ah, mungkin bagi dirimu
+    Hanya teman sekelas saja
+    Yang jalan pulangnya searah
+    Keberadaan yang seperti angin
+    Ah, yang selalu bercanda
+    Padahal kita s'lalu saling bicara
+    Mengapa hari ini
+    Cinta tak abadi yang berputar jauh
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:6,
+    title:"Two Years Later",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Two Years Later.mp3",
+    lyrics:`Kudorong pintu yang susah dibuka
+    Ke dalam tempat yang tak berpenghuni
+    Besok, di sini, ayo bertemu
+    Email sebaris yang datang mendadak
+    Kaca mozaik itu sangat nostalgic
+    "Sebelum diriku menjadi dewasa
+    Tak bisa cintaimu" saat dimanjakan
+    Cinta lama di lubuk hatiku
+    Sedih nan manis tinggalkan duri
+    Penanda dari kenangan
+    Kenapa? Dua tahun berlalu
+    Kenapa? Membuatku berbalik?
+    Beritahu
+    
+    Maafkanlah, Tuhan ampunilah diriku ini
+    Yang tidak percaya 'kan cinta
+    Aku adalah wanita yang jahat, ah
+    Sesatkan orang yang ditemui selanjutnya dengan kesedihan
+    Suatu yang penting bagiku telah menghilang, ah
+    
+    Baiknya bertemu dengan muka apa?
+    Karena ku bukan aku yang waktu dulu
+    Ada tujuan tak bisa pergi
+    Mungkinku memakai bohong yang pandai
+    Ku bingung menulis email balasan
+    Di sisi ujung bangku panjang itu
+    Kuhela nafasku hilangkan semua perandaian
+    Sampai sekarang, kuingin cintai
+    Dirimu, selalu, ego tak terucap
+    Waktu itu sangat kejam
+    Hai, kenapa manusia
+    Hai, sadari kesalahan
+    Yang dibuat?
+    Maafkanlah, Tuhan diriku yang terlalu bodoh
+    Tak bisa menepati janji
+    Kau adalah orang yang baik dahulu, ah
+    Tapi pada jari manisku, ada seseorang yang baru
+    Sudah, tak bisa kembali ke masa itu, ah
+    
+    Maafkanlah, Tuhan ampunilah diriku ini
+    Yang tidak percaya 'kan cinta
+    Aku adalah wanita yang jahat, ah
+    Sesatkan orang yang ditemui selanjutnya dengan kesedihan
+    Suatu yang penting bagiku telah menghilang, ah
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:7,
+    title:"Pajama Drive",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Pajama Drive.mp3",
+    lyrics:`Malam ketika tidak bisa tidur
+    Ku s'lalu minum susu
+    Kupejamkan mata di tempat tidur
+    Mulai menghitung domba
+    Di kaca jendela kamarku
+    Terdengar lemparan batu
+    Kamu yang dari bawah memberi isyarat
+    Sungguh tak terduga rayuan
+    
+    パジャマでドライブ
+    Dengan sinar bulan sebagai petunjuknya
+    Dari jam segini kemana 'kan pergi
+    Kencan yang rahasia
+    パジャマでドライブ
+    Ini sangat nekat tak bisa kupercaya
+    Dengan pakaian ini ku dibawa pergi
+    Apakah yang sebaiknya kulakukan?
+    
+    Bila aku pikir, dengan baik-baik
+    Ini cerita yang konyol
+    Di saat ini ku seharusnya
+    Tertidur dan bermimpi
+    Saat kau suka seseorang
+    Kau tak bisa katakan "tidak"
+    Keegoisan dirimu selalu kuterima
+    Ku bagaikan tersihir marionette
+    
+    パジャマでロマンス
+    Kau injak gasnya melaju dengan kencang
+    Aku dimarahi papa melaju di jalan
+    Pagi yang seharusnya
+    パジャマでロマンス
+    Di dalam mobil dunia kita berdua
+    Kalau tadi ku ganti baju pasti tak akan
+    Debar-debar seperti saat ini
+    
+    "Pokoknya ingin ketemu" katanya
+    Orang yang slalu memaksa
+    Terlihat jahil tatapan itu
+    Akan aku terima
+    Biarpun dengan piyama tidak apa-apa
+    Hati ini selalu ok!
+    
+    パジャマでドライブ
+    Dengan sinar bulan sebagai petunjuknya
+    Dari jam segini kemana 'kan pergi
+    Kencan yang rahasia
+    パジャマでドライブ
+    Ini sangat nekat tak bisa kupercaya
+    Dengan pakaian ini ku dibawa pergi
+    Apakah yang sebaiknya kulakukan?
+    Apakah yang sebaiknya kulakukan?
+    Apakah yang sebaiknya kulakukan?
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:8,
+    title:"Prinsip Kesucian Hati",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Prinsip Kesucian Hati.mp3",
+    lyrics:`Maafkan aku, ku bersumpah
+    Kepada prinsip perasaan suci
+    Walau kau memelukku, tak bisa
+    Ku tak bisa mencium
+    
+    Cinta itu kapan pun
+    Bagai bintang jatuh
+    Muncul dengan tiba-tiba
+    Hilang tiba-tiba
+    
+    Daripada bicara
+    Ratusan kata pun
+    Berikanlah waktu
+    Untuk saling memandang
+    
+    Dengan pertahanan sempurna
+    Kujaga prinsip perasaan suci
+    Cari saja yang lain
+    Maafkan aku, ku bersumpah
+    Kepada prinsip perasaan suci
+    Walau kau memelukku, tak bisa
+    Ku tak bisa mencium, maafkanlah
+    
+    Papa berkata padaku, "Pancinglah dirinya"
+    Dia bohong atau jujur segera terungkap
+    
+    Daripada membuka ketukan hari ini
+    Kuserahkan kunci sampai hari itu tiba
+    
+    Hatiku penakut prinsip cinta suci
+    Sampai kapan pun tak ingin dilukai
+    Kau yang pacaran denganku pun prinsip cinta suci
+    Sedikit saja, kulepaskan tanganku dan lari
+    Pahami perasaan kekanakkanku
+    Dengan pertahanan sempurna
+    Kujaga prinsip perasaan suci
+    Cari saja yang lain
+    Maafkan aku, ku bersumpah
+    Kepada prinsip perasaan suci
+    Walau kau memelukku, tak bisa
+    Ku tak bisa mencium, maafkanlah
+    
+    Maafkan aku, ku bersumpah
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:9,
+    title:"Air Mata Perasaan Yang Tak Tersampaikan",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Air Mata Perasaan Yang Tak Tersampaikan.mp3",
+    lyrics:`Hujan rintik-rintik yang mulai turun
+    Aku pun menutup layar kisah ini
+    Bagai menurunkan layar warna perak
+    Itulah cinta pertama diriku
+    
+    Ku terus menunggu di jalan yang kedua
+    Ku ingin panggil namun ku tak bisa
+    Saat kulihat ke bawah
+    Bunga ajisai pun menangis
+    
+    Walau ku sangat ingin bertemu
+    Walau ku menyukaimu
+    Kau jalan berlalu di depan mataku
+    Walaupun jadi begini
+    Aku tetap melihatmu dari tempat ini
+    Walau ku sangat ingin bertemu
+    Walau ku menyukaimu
+    Kau bahkan tidak menoleh ke arahku
+    Walaupun kupakai payung
+    Pipiku pun tetap basah
+    Diri ini tak berdaya
+    てもでもの涙
+    
+    Di jalan yang penuh kesedihan ini
+    Aku berjalan seorang diri
+    Dalam hati ini diriku tersesat
+    Rasa sayang yang tak seorang pun tahu
+    
+    Bunga ajisai yang suka akan hujan
+    Memejamkan mata di hari cerah
+    Mendung yang jauh di sana
+    Apakah kau yang memikirkannya?
+    
+    Walau sesedih apapun juga
+    Walaupun tak bisa juga
+    Biarkan aku tetap menjadi gadis
+    Ku tak akan melupakan
+    Jejak langkah kenangan bertemu denganmu
+    Walau sesedih apapun juga
+    Walaupun tak bisa juga
+    Suatu hari ku pasti 'kan teringat
+    Walaupun harapan aku tidak juga terwujudkan
+    Ku 'kan terus bersinar
+    てもでもの恋よ
+    
+    Walau ku sangat ingin bertemu
+    Walau ku menyukaimu
+    Kau jalan berlalu di depan mataku
+    Walaupun jadi begini
+    Aku tetap melihatmu dari tempat ini
+    
+    Walau ku sangat ingin bertemu
+    Walau ku menyukaimu
+    Kau bahkan tidak menoleh ke arahku
+    Walaupun kupakai payung
+    Pipiku pun tetap basah
+    Diri ini tak berdaya
+    てもでもの涙
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:10,
+    title:"Rugi Sudah Dicium",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Rugi Sudah Dicium.mp3",
+    lyrics:`Gosip beredar di seluruh sekolah
+    Tentang murid yang teladan itu
+    Anak SMA lain setahun di bawah
+    Itu katanya pacarnya yang lucu
+    Saling memandang
+    Di bawah langit yang berbintang
+    Hari dimana aku dipeluk
+    
+    Rugi sudah dicium sama kamu
+    Diriku yang benar-benar percaya
+    Memandang dengan ramah dan bisikkan kata cinta
+    Rugi sudah dicium sama kamu
+    Semua hanyalah dusta belaka
+    Kembalikan, kembalikanlah ciumku
+    
+    Sambil tersenyum dia bilang padaku
+    Itu hanyalah gosip yang tidak berdasar
+    Seorang adik kelas yang dahulu
+    Yang selalu ku ajari pelajaran
+    Alasannya sedikit di luar dugaan
+    Ku sadar ia seorang playboy
+    
+    Tak apa kalau hanya s'kali cium
+    Anggap saja hanya digigit nyamuk
+    Tak akan sampai menangis karna aku tidak lemah
+    Tak apa kalau hanya s'kali cium
+    Cinta itu hanyalah salah paham
+    Enyahlah kau dari dalam ingatanku
+    Rugi sudah dicium sama kamu
+    Diriku yang benar-benar percaya
+    Memandang dengan ramah dan bisikkan kata cinta
+    Rugi sudah dicium sama kamu
+    Semua hanyalah dusta belaka
+    Kembalikan, kembalikanlah ciumku
+    Tak apa kalau hanya s'kali cium
+    Anggap saja hanya digigit nyamuk
+    Tak akan sampai menangis karna aku tidak lemah
+    
+    Tak apa kalau hanya s'kali cium
+    Anggap saja itu tak pernah ada
+    Hilang sudah rasa sayangku padamu
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:11,
+    title:"Bunga Sakuraku",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Bunga Sakuraku.mp3",
+    lyrics:`Memperbaiki garis putih di lapangan sekolah
+    Di bawah matahari aku berlari, hari-hari masa muda
+    Jalan milik kamu terbentang lurus dan terus memanjang
+    Angin yang sesaat bersama dengan debu, memori jauh di sana
+    
+    Tidak ingin kalah dari siapapun
+    Dengan siapakah diriku telah saling bersaing?
+    
+    Sampai tujuan yang aku ingin
+    Terus jalan walau tak akan sampai
+    Di tengah mimpi air mata mengalir
+    Ku hapus dengan tangan ini
+    Kakak kelas yang berlari di depan
+    Menghantar bayangan yang panjang
+    Bunga sakura gugur dan meninggalkan ranting
+    Tahun depan bersemi lagi
+    
+    Saat teriakan klub sepak bola telah berhenti
+    Aku memandang matahari senja yang terbenam
+    Kesepian musim panas
+    Pikiran yang bimbang di persimpangan mimpi yang berhenti
+    Pada saat itu dirimu menepuk pundakku dan pergi melewatiku
+    
+    Sesuatu yang telah diajarkan punggung
+    Bahwa semua orang berlari dengan tempo yang berbeda
+    
+    Pada tujuan yang aku ingin
+    Langit biru menunggu diriku
+    Mana yang lebih dulu memutuskan pita
+    Bagaimanapun juga boleh
+    Musim upacara kelulusan
+    Di dalam dada pun angin bertiup
+    Bunga sakura hari ini tercerai berai
+    Di tempat memikirkanmu
+    Sampai tujuan yang aku ingin
+    Terus jalan walau tak akan sampai
+    Di tengah mimpi air mata mengalir
+    Ku hapus dengan tangan ini
+    
+    Kakak kelas yang berlari di depan
+    Menghantar bayangan yang panjang
+    Bunga sakura yang tertinggal
+    Pasti suatu hari 'kan berkelana dari ranting
+    
+    `
+  },
+  {
+    id:12,
+    title:"Wasshoi J!",
+    setlist:"Pajama Drive",
+    cover:"pd.jpg",
+    audio:"Wasshoi J!.mp3",
+    lyrics:`Let's Go!
+    Cinta, Kuat, Cinta, Kuat
+    Saat ini kita masih kan bernyanyi
+    Dengan riang dan semangat
+    Ayo mulai 3! 2! 1! J!
+    
+    Beby! Gaby! Frieska! Melody!
+    J! J! J! ワッショイ!
+    Kinal! Stella! Jeje! Delima!
+    J! J! J! ワッショイ!
+    
+    Selalu dari sini ever day! (Oh, yeah!)
+    Mimpi kan dimulai Enjoy! (Happy!)
+    Semangat hari ini Singing! (Dancing!)
+    Hey! Clap your hands! 1, 2, 3, 4!
+    
+    Berikanlah lebih banyak cinta
+    Teruslah melihat hanya pada diriku
+    Tolong sapalah diriku
+    Ku dapat energi dari adanya dirimu
+    
+    Dengan cinta, berani, kami sukses
+    J! J! J! ワッショイ!
+    Gemakan bahwa tim terkuat itu
+    J! J! J! ワッショイ!
+    Ghaida! Cindy! Sendy! Diasta!
+    J! J! J! ワッショイ!
+    Rica! Dhike! Ve-chan! Shanju!
+    J! J! J! ワッショイ!
+    
+    Sekuat tenaga berkeringat (Oh, yeah!)
+    Menyongsong hari esok Lesson! (Hustle!)
+    Dukungannya Thank you! (Love you!)
+    Hey! Look at to me! 1, 2, 3, 4!
+    
+    Berikanlah lebih banyak cinta
+    Jangan lupa ingatlah pada diriku
+    Tolonglah panggil nama kami
+    Bagi kami itu adalah motivation
+    
+    Shanju! Ve-chan! Dhike! Rica!
+    J! J! J! ワッショイ!
+    Diasta! Sendy! Cindy! Ghaida!
+    J! J! J! ワッショイ!
+    Delima! Jeje! Stella! Kinal!
+    J! J! J! ワッショイ!
+    Melody! Frieska! Gaby! Beby!
+    J! J! J! ワッショイ!
+    
+    よろしくぅ!
+    よろしくぅ!
+    よろしくぅ!
+    よろしくぅ!
+    ワッショイ!
+    
+    Dengan cinta, berani, kami sukses
+    J! J! J! ワッショイ!
+    Gemakan bahwa tim terkuat itu
+    J! J! J! ワッショイ!
+    
+    Tim terkuat itu J! J! J! J!
+    Tim terkuat itu J! J! J! J!
+    Tim terkuat itu J! J! J! J!
+    Tim terkuat itu J! J! J! J!
+    Kuat!
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:13,
+    title:"365 Nichi No Kamihikouki - Pesawat Kertas 365 Hari",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Kutatap langit di pagi hari
+    Kuawali hari dengan doa
+    Semoga satu hari ini bisa
+    Dipenuhi oleh senyum
+    Walaupun terkadang hujan turun
+    Dan air mata juga mengalir
+    Di hari yang tak berjalan dengan mulus
+    Besok pun tetap semangat
+    
+    Di dalam mimpiku selalu
+    Terlihat ada diriku sendiri
+    Yang dengan bebasnya melakukan semua
+    Hal yang ingin aku lakukan
+    
+    Hidup bagaikan pesawat kertas
+    Terbang dan pergi membawa impian
+    Sekuat tenaga dengan hembusan angin
+    Terus melaju terbang
+    Jangan bandingkan jarak terbangnya
+    Tapi bagaimana dan apa yang dilalui
+    Karena itulah satu hal yang penting
+    Selalu sesuai kata hati
+    365日
+    
+    Di saat terlihat bintang-bintang
+    Atau malam yang gelap gulita
+    Pada saat semangatmu hilang, carilah
+    Orang lain dan bicara
+    
+    Manusia tidaklah pernah
+    Ditinggal sendirian saja
+    Terkadang kita tak menyadari
+    Hal baik di sekitar kita
+    
+    Hidup bagaikan pesawat kertas
+    Terbang dan membawa cinta kita semua
+    Sayap yang terbentang dengan percaya diri
+    Dilihat semua orang
+    Walau tak tahu cara melipatnya
+    Suatu saat pasti akan berhasil lalu terbang
+    Kekuatan harapan yang menerbangkannya
+    Ya, mari nikmatilah
+    365日
+    Hidup bagaikan pesawat kertas
+    Terbang dan pergi membawa impian
+    Sekuat tenaga dengan hembusan angin
+    Terus melaju terbang
+    Jangan bandingkan jarak terbangnya
+    Tapi bagaimana dan apa yang dilalui
+    Karena itulah satu hal yang penting
+    Selalu sesuai kata hati
+    365日
+    
+    Ayo terbanglah, coba terbanglah
+    Ayo terbanglah, coba terbanglah
+    Ayo terbanglah, coba terbanglah
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:14,
+    title:"Sakurairo No Sora No Shita De - Dibawah Langit Berwarna Sakura",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Ujung jari tanganmu itu mendekat ke rambutku
+    Dan mengambil kelopak bunga yang berada di poniku
+    Ku ingin tersenyum tetapi tangisan tak tertahan
+    Tanda kenangan yang ada di upacara kelulusan
+    Tak akan
+    Tak akan pernah ku lupa
+    Marilah berjalan di bawah langit yang
+    Dihiasi oleh bunga bunga sakura
+    Janganlah berhenti, lupakan yang lalu
+    Ayolah melangkah di jalan yang kau pilih
+    Tataplah ke depan percaya melangkah
+    Di bawah langit yang dihiasi sakura
+    Sampai tempat dibalik cakrawala
+    Di mana musim silih berganti
+    Dan sampai mimpi terwujud
+    
+    Hanya seorang teman biasa tak kau lambaikan tangan
+    Tapi kata kata darimu kekal untuk selamanya
+    Pada saat aku membuka buku tahunan itu
+    Pastinya ku akan mencari tatapan lembut itu
+    Itulah cintaku yang pertama kalinya
+    Angin yang bagaikan berwarna sakura
+    Hari yang bersinar itupun telah berlalu
+    Ranting pun bergoyang bunga berguguran
+    Musim semi usai dan menjadi dewasa
+    Angin yang bagaikan berwarna sakura
+    Suatu hari nanti kan teringat kembali
+    Dalam dada inipun terasa sesak
+    Masa remaja memang selalu terlambat 'tuk disadari
+    
+    Marilah berjalan di bawah langit yang
+    Dihiasi oleh bunga bunga sakura
+    Janganlah berhenti, lupakan yang lalu
+    Ayolah melangkah di jalan yang kau pilih
+    Tataplah ke depan percaya melangkah
+    Dibawah langit yang dihiasi sakura
+    Sampai tempat dibalik cakrawala
+    Di mana musim silih berganti
+    Dan sampai mimpi terwujud
+    Hingga waktunya
+    Impian mekar sempurna
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:15,
+    title:"Fortune Cookie Yang Mencinta",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Fortune Cookie.mp3",
+    lyrics:`(Hu-uh)
+    (Du-du-du, du-du-du-du)
+    
+    Walaupun diri ini menyukaimu
+    Kamu s'perti tak tertarik kepadaku
+    Siap patah hati kesekian kalinya
+    Yeah, yeah, yeah!
+    Ketika kulihat di sekelilingku
+    Ternyata banyak sekali gadis yang cantik
+    Bunga yang tak menarik tak akan disadari
+    Yeah, yeah, yeah!
+    
+    Saat ku melamun, terdengar musik
+    Mengalun di kafetaria
+    Tanpa sadar, kuikuti iramanya
+    Dan ujung jari pun mulai bergerak
+    P'rasaanku ini tak dapat berhenti
+    Come on, come on, come on, come on, baby!
+    Tolong, ramalkanlah
+    
+    Yang mencinta, Fortune Cookie
+    Masa depan tidak akan seburuk itu
+    Hey, hey, hey!
+    Mengembangkan senyuman
+    'Kan membawa keberuntungan
+    Fortune Cookie berbentuk hati
+    Nasib lebih baiklah dari hari ini
+    Hey, hey, hey!
+    Hey, hey, hey!
+    Janganlah menyerah dalam menjalani hidup
+    Akan datang keajaiban yang tak terduga
+    Ku punya firasat 'tuk bisa saling mencinta denganmu
+    
+    Ingin ungkapkan p'rasaan padamu (p'rasaan padamu)
+    Tetapi aku tak percaya diri (percaya diri)
+    Kar'na reaksimu terbayang di benakku
+    Yeah, yeah, yeah!
+    
+    Meski cowok bilang gadis ideal
+    Yang punya kepribadian baik
+    Penampilan itu menguntungkan
+    Selalu hanya gadis cantik saja
+    Yang 'kan dipilih menjadi nomor satu
+    Please, please, please, oh, baby!
+    Lihatlah diriku
+    
+    Yang mencinta, Fortune Cookie
+    Cangkang itu, ayo coba pecahkan saja
+    Hey, hey, hey!
+    Apa yang 'kan terjadi
+    Siapa pun tak ada yang tahu
+    Air mata Fortune Cookie
+    Aku mohon, jangan menjadi hal yang buruk
+    Hey, hey, hey!
+    Hey, hey, hey!
+    Dunia ini 'kan dipenuhi oleh cinta
+    Esok hari akan berhembus angin yang baru
+    Yang membuat kita terlupa akan hal yang menyedihkan
+    
+    Come on, come on, come on, come on, baby!
+    Tolong, ramalkanlah
+    
+    Yang mencinta, Fortune Cookie
+    Masa depan tidak akan seburuk itu
+    Hey, hey, hey!
+    Mengembangkan senyuman
+    'Kan membawa keberuntungan
+    Fortune Cookie berbentuk hati
+    Nasib lebih baiklah dari hari ini
+    Hey, hey, hey!
+    Hey, hey, hey!
+    Janganlah menyerah dalam menjalani hidup
+    Akan datang keajaiban yang tak terduga
+    Ku punya firasat 'tuk bisa saling mencinta denganmu
+    
+    Wuh!
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:16,
+    title:"Refrain Penuh Harapan",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Entah mengapa aku tahu
+    Kalau belok di sini 'kan ada dirimu
+    Dari arah sinar mentari
+    Akhirnya ku merasa kamu semakin dekat
+    
+    Kar'na cintaku sungguhan
+    Ada hal tak masuk akal
+    Kebetulan t'rus berulang
+    Itu pasti pertanda takdir
+    
+    Suka sekali (suka sekali)
+    Suka sekali (suka sekali)
+    Suka sekali (wo, wo, wo, wo, wo, wo)
+    Ku tak bisa (ku tak bisa)
+    Lihat yang lain (lihat yang lain)
+    Selain kamu (wo, wo, wo, wo, wo, wo)
+    Aku mencari jawaban
+    Masa depan, semenjak kita bertemu
+    
+    Suka sekali (suka sekali)
+    Suka sekali (suka sekali)
+    Suka sekali (wo, wo, wo, wo, wo, wo)
+    Dadaku ini (dadaku ini)
+    Terasa sedih (terasa sedih)
+    Dan amat sakit (wo, wo, wo, wo, wo, wo)
+    
+    Walaupun ingin menyerah
+    S'lalu suka kembali
+    Refrain yang penuh harapan
+    
+    Dengan cara yang sangat kaku
+    Kau berlalu pergi dan sambil berbicara
+    "Padahal kesempatan bagus"
+    Dengan begitu saja itu sudah cukup
+    
+    Teman, ya, teman pun tidak akan
+    Bisa lebih dari sekarang
+    Tetapi kebetulan
+    Pasti akan terus terulang
+    
+    Hanya dirimu (hanya dirimu)
+    Hanya dirimu (hanya dirimu)
+    Hanya dirimu (wo, wo, wo, wo, wo, wo)
+    Yang di dalam (yang di dalam)
+    Hati yang tenang (hati yang tenang)
+    Terus menguncang (wo, wo, wo, wo, wo, wo)
+    Walau menutup mata pun
+    Senyum darimu itu tak bisa pergi
+    
+    Hanya dirimu (hanya dirimu)
+    Hanya dirimu (hanya dirimu)
+    Hanya dirimu (wo, wo, wo, wo, wo, wo)
+    Berarti bagi (berarti bagi)
+    Diriku ini (diriku ini)
+    Aku pun sadar (wo, wo, wo, wo, wo, wo)
+    
+    Walaupun ingin kutahan
+    S'lalu teringat lagi
+    Refrain yang penuh harapan
+    
+    Suka sekali
+    Suka sekali
+    Suka sekali
+    Ku tak bisa
+    Lihat yang lain
+    Selain kamu
+    Kutahu bahwa memohon
+    S'perti apapun juga takkan terkabul
+    
+    Hanya dirimu (hanya dirimu)
+    Hanya dirimu (hanya dirimu)
+    Hanya dirimu (wo, wo, wo, wo, wo, wo)
+    Cukup menjadi (cukup menjadi)
+    Bunga yang tidak (bunga yang tidak)
+    Menyadariku (wo, wo, wo, wo, wo, wo)
+    
+    Setiap kali ku bernafas
+    Menjadi suka lagi
+    Refrain yang tidak berujung
+    Menjadi suka
+    Refrain yang penuh harapan
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:17,
+    title:"First Rabbit",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Suatu hari di dalam hutan ditemukan
+    Lubang yang berlanjut t'rus entah ke mana
+    Di depan kegelapan, teman di sekitarku
+    Hanya terdiam mengintip tanpa bergerak
+    
+    Entah mengapa dada ini berdebar
+    Ku 'kan menjadi yang pertama berlari
+    
+    Aku tidak takut pada luka dan sakit
+    Apa yang terjadi, ku takkan gentar
+    Pergi untuk mencari impian milikku
+    Ayo jadi kelinci yang pertama
+    
+    Daripada hanya bicara sok tahu tentang
+    Hal yang asing bagimu, ayo mandi lumpur
+    Di malam sendirian, bintang 'kan jadi teman
+    Tinggalkanlah jejak langkah diri sendiri
+    
+    Walaupun jadi sekhawatir apa pun
+    Ku berlari lebih dari siapa pun
+    
+    Setiap terluka jadi makin dewasa
+    Air mata mengalir, dada t'rasa sakit
+    Meski begitu ku tetap takkan menyerah
+    Ayo jadi kelinci yang pertama
+    
+    Siapa pun pastilah dapat merasakan
+    Bahwa dirinya hidup saat darahnya mengalir
+    Jangan sia-siakan nyawamu
+    
+    Aku tidak takut pada luka dan sakit
+    Apa yang terjadi, ku takkan gentar
+    Pergi untuk mencari impian milikku
+    Meskipun ada yang menghalangi untuk sampai ke tujuan
+    Setiap terluka jadi makin dewasa
+    Air mata mengalir, dada t'rasa sakit
+    Meski begitu ku tetap takkan menyerah
+    Ayo jadi kelinci yang pertama
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:18,
+    title:"Shoujotachiyo - Gadis Remaja",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Di tengah banyaknya bintang di langit
+    Bintang manakah yang paling
+    Memancarkan sinar terang?
+    Meski ditanya siapa pun
+    Tidak akan bisa menjawabnya
+    Di balik kegelapan pun
+    Ada cahaya yang tidak
+    Nampak dari sini
+    
+    Terus berjuang, tak kenal lelah
+    Di sudut panggung itu
+    Kepedihan dan kehampaannya
+    Mengisi masa muda
+    
+    Gadis remaja
+    Fajar 'kan segera tiba
+    Masa depan yang sekarang akan dimulai
+    Wo-oh, wo-oh
+    Gadis remaja
+    Jangan pernah engkau menyerah
+    Singkirkanlah segala kesedihan di hati
+    Berlarilah, berlarilah sekuat tenaga
+    
+    Bintang yang terbentang di depan mata
+    Dan yang tidak disadari
+    Apakah perbedaan di antara mereka?
+    Jaraknya terlalu jauh sehingga
+    Cahayanya pun tak sampai
+    Ataukah terhalang awan?
+    Kuinginkan jawaban
+    
+    Tak mampu jalani kehidupan ini
+    Berbeda dengan mimpi
+    Bila frustasi juga khawatir
+    Melangkahlah ke depan
+    
+    Di saat kau bimbang
+    Tanpa sadar 'kan menjadi kuat
+    Air mata 'kan jadi kekuatan esok hari
+    Wo-oh, wo-oh
+    Di saat kau bimbang
+    Melangkah majulah ke depan
+    Jika engkau berhenti, semua berakhir
+    Semangatlah, berjuanglah, percayalah
+    Gadis remaja
+    Fajar 'kan segera tiba
+    Masa depan, impian segera akan dimulai
+    Wo-oh, wo-oh
+    Gadis remaja
+    Jangan pernah engkau menyerah
+    Singkirkanlah segala kesedihan di hati
+    Berlarilah, berlarilah sekuat tenaga
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:19,
+    title:"Only Today",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Bagaimanapun juga ku ingin
+    Kelaut di musim dingin
+    Turun dari dalam bis yang kosong
+    Di tengah udara yang dingin
+    Kopi kaleng dari vending machine
+    Kumasukkan dalam saku
+    Menggandeng tangan dan menghangatkan
+    Dunia tanpa siapa pun
+    
+    Walau kutahu sekarang
+    Kamu pacarnya dia
+    Maafkan aku telah
+    Mengajak kamu ke sini
+    
+    Kamu cukup menemani saja
+    Di sampingku menjadi orang terdekat
+    Sama seperti dahulu tanpa berubah
+    Untuk terakhir kalinya
+    Ikutilah cintaku yang konyol ini
+    Sampai mentari terbenam nanti
+    
+    Pasti kamu berpikir egois
+    Teleponku yang mendadak
+    Cinta yang telah berakhir itu
+    Perjalanan yang sia-sia
+    Aku duduk di pemecah ombak
+    Baru sekarang tersadar
+    Harta yang penting baru terlihat
+    Setelah ia pergi menghilang
+    
+    Tidak dapat mengulang waktu yang telah berlalu
+    Naik kemudian surut ombak yang membuat sedih
+    
+    Kamu cukup menemani saja
+    Di pasir pantai yang kurindukan ini
+    Ayo lihat mentari senja bersama
+    Berdua 'tuk hari ini
+    Jika esok tiba semua kembali
+    Dan menjadi tiga orang teman
+    
+    Kamu menemaniku tanpa ada penolakkan
+    Hari ini bagiku adalah momen abadi
+    
+    Kamu cukup menemani saja
+    Di sampingku menjadi orang terdekat
+    Sama seperti dahulu tanpa berubah
+    Untuk terakhir kalinya
+    Ikutilah cintaku yang konyol ini
+    Sampai mentari terbenam nanti
+    Kamu cukup menemani saja
+    Di pasir pantai yang kurindukan ini
+    Ayo lihat mentari senja bersama
+    Berdua 'tuk hari ini
+    Jika esok tiba semua kembali
+    Dan menjadi tiga orang teman
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:20,
+    title:"Seishun No Laptime - Laptime Masa Remaja",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Bukannya aku melupakan
+    Janji untuk bertemu kamu
+    Tapi aku jadi terlambat
+    Kar'na ada latihan basket
+    
+    "Aku lagi ditunggu pacar, nih"
+    Tidak mungkin, 'kan aku bilang seperti itu
+    Keluar sekolah, lari sampai stasiun
+    Ah, sekuat tenaga
+    (Go! Go! Go! Go! Go!)
+    
+    Laptime di masa remajaku ini
+    Bagai sedang berlomba, kehabisan nafas
+    Dan basah bermandikan keringat
+    Sedetik pun harus bisa lebih cepat
+    Alasan satu-satunya adalah kar'na suka
+    
+    Daripada hanya menelfon
+    Daripada macet naik bis
+    Sampai tempat engkau menunggu
+    Lebih baik aku berlari
+    
+    Langit sesaat sebelum mentari terbenam
+    Angin helaan nafas berhembus
+    Kondisi yang berbeda dari jadwal semula
+    Ah, sudah lupakan saja
+    (Go! Go! Go! Go! Go!)
+    
+    Laptime di masa remajaku ini
+    Ini rekor diriku, oleh tim atletik pun
+    Mungkin akan ditarik 'tuk masuk
+    Cintalah yang membuatku terus berlari
+    Aku pun bergegas seperti ini, kar'na suka
+    
+    Laptime di masa remajaku ini
+    Bagai sedang berlomba, kehabisan nafas
+    Dan basah bermandikan keringat
+    Sedetik pun harus bisa lebih cepat
+    (Go! Go! Go! Go! Go!)
+    
+    Laptime di masa remajaku ini
+    Ini rekor diriku, oleh tim atletik pun
+    Mungkin akan ditarik 'tuk masuk
+    Cintalah yang membuatku terus berlari
+    Aku pun bergegas seperti ini, kar'na suka
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:21,
+    title:"Ame No Doubutsuen - Kebun Binatang Saat Hujan",
+    setlist:"Mahagita",
+    cover:"mg.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Kebun binatang saat hujan
+    Memang sengaja kupilih
+    Kencan saat tak ada seorangpun
+    Oh sungguh terasa mewah
+    Seakan hanya dibuka tuk kita berdua
+    
+    Jerapah, singa, dan bahkan simpanse pun
+    Bahkan gajah, zebra, dan juga unta
+    Entah mengapa melihat kepada kita
+    Pasti mereka merasa iri
+    
+    Manusia yang saling mencinta
+    Pasti selalu merasa gelisah
+    Ekspresi sampai tingkah laku pun
+    Saat persatu selalu terpikir
+    
+    Kebun binatang saat hujan
+    Menjadi tempat rahasia
+    Jalan-jalan sambil berpegangan tangan
+    Di bangku taman yang basah
+    Kita bisa tuk saling bermesraan
+    Kebun binatang saat hujan
+    Memang sengaja kupilih
+    Kencan saat tak ada seorangpun
+    Oh sungguh terasa mewah
+    Seakan hanya dibuka tuk kita berdua
+    
+    Membelikan makanan untuk anak rusa
+    Mengambil foto bersama dengan panda
+    Bahkan penguin pun diberikan nama
+    Selalu riang dan gembira
+    
+    Asal kau tahu di luar pagar
+    Kita berdua selalu di perhatikan
+    Kita berdua sepasang insan
+    Ada dalam bahaya kepunahan
+    
+    Kebun binatang saat hujan
+    Dengan perasaan galau
+    Mengapa dada ini terasa sesak?
+    Apakah karena cinta?
+    Pasti karena terlalu bahagia
+    Kebun binatang saat hujan
+    Yang selalu ingin kudatangi
+    Pada suatu saat dengan kekasihku
+    Ku selalu memimpikannya
+    Pergi bersama dirinya menuju tempat ini
+    
+    Kebun binatang saat hujan
+    Menjadi tempat rahasia
+    Jalan-jalan sambil berpegangan tangan
+    Di bangku taman yang basah
+    Kita bisa tuk saling bermesraan
+    Kebun binatang saat hujan
+    Memang sengaja kupilih
+    Kencan saat tak ada seorangpun
+    Oh sungguh terasa mewah
+    Seakan hanya dibuka tuk kita berdua
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:22,
+    title:"Eureka Milik Kita",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Eureka Milik Kita.mp3",
+    lyrics:`Biru jauh lebih dalam dari biru yang biasanya
+    Di bagian dalam teluk ini, warnanya telah berganti
+    Kenapakah banyak kekasih datang sampai ke tempat ini?
+    Perlukah deburan ombak untuk berbisik tentang cinta?
+    
+    Kupacu motor skuter dengan kencang
+    Mengikuti jalan menuju rumah
+    Dengan sengaja pilih jalan samping gunung
+    Agar tak melihatmu seperti itu
+    
+    Eureka milik kita
+    Kini telah kutemukan
+    Walau selalu ada di dekatmu
+    Pertama kali kurasakan
+    Di mentari musim panas
+    Saat memicingkan mata
+    Aku jadi berpikir bahwa kamu
+    Sungguh indah
+    
+    Ada banyak kebenaran tersembunyi di dasar sana
+    Untuk melewati batas teman jadi tergantung gelombang pasang
+    Mengapa sejak ku dewasa, tak bisa jujur dengan mudah?
+    Apakah pantai pasir tempat yang tepat 'tuk nyatakan cinta?
+    
+    Ada dua motor parkir berdampingan
+    Minggir dari jalan besar beraspal
+    Bila mau mengajak kamu pergi ke pantai
+    Siapa yang duluan bilang, lebih baik
+    
+    Eureka milik kita
+    Tanpa sadar ku teriak
+    Apa mungkin dirimu dan diriku
+    Merasakan hal yang sama?
+    Aku tahu ini dia
+    Ilham yang muncul di kepala
+    Kata dari Yunani
+    Akhirnya kusadar artinya
+    Eureka milik kita
+    Kini telah kutemukan
+    Walau selalu ada di dekatmu
+    Pertama kali kurasakan
+    Di mentari musim panas
+    Saat memicingkan mata
+    Aku jadi berpikir bahwa kamu
+    Sungguh indah
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:23,
+    title:"Seventeen",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Seventeen.mp3",
+    lyrics:`Di tempat ku lahir dan dibesarkan
+    Di kota yang dekat laut ini
+    Setelah sekian lama, aku pulang
+    Sudah ada shopping mall berdiri
+    
+    Waktu itu selalu seperti tongkat sihir
+    Walaupun telah mengubah pemandangan
+    Suara ombak dan aroma gelombang
+    Masih sama seperti dulu
+    Seventeen
+    
+    Sekarang juga, kamu yang teristimewa
+    Ada di pojok kanan buku tahunan kita
+    Sungguh, memang kamu yang teristimewa
+    Berapa kali kubuka untuk memastikannya
+    
+    Rumahmu yang dulu toko minuman
+    Sekarang menjadi minimarket
+    Saat kuintip ke balik jendela
+    Kamu berdiri di kasir counter
+    
+    Cita-citamu menjadi seorang hair stylist
+    Waktu itu kamu pernah bercerita
+    Walau tak seperti yang kamu bayangkan
+    Kamu terlihat bahagia
+    Aku jadi lega
+    
+    Kudengar kalau kamu sudah menikah
+    Aku terlambat bilang suka kepadamu
+    Kudengar kamu pun sekarang punya anak
+    Tak sanggup memanggilmu, farewell masa mudaku
+    Sekarang juga, kamu yang teristimewa
+    Ada di pojok kanan buku tahunan kita
+    Sungguh, memang kamu yang teristimewa
+    Berapa kali kubuka untuk memastikannya
+    Sekarang juga, kamu yang teristimewa
+    Berkilau dengan terang di dalam kenangan
+    Sungguh, memang kamu yang teristimewa
+    Seperti ini selamanya cintaku yang pertama
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:24,
+    title:"New Ship",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"New Ship.mp3",
+    lyrics:`Kami tidak takut pada gelap
+    Di waktu malam sebelum terbit mentari
+    Walau tak dapat lihat langkah kaki
+    Pasti tak apa asal percaya bisa lewati rintangan
+    Kami tak akan ragu-ragu
+    Walau terjatuh di tengah perjalanan
+    Walau lutut nantinya akan lecet
+    Tepuk sajalah debu dari atasnya dan kembali berdiri
+    
+    Sampai sekarang sudah berapa pendahulu
+    Yang pernah merasakan debaran jantung sekencang ini
+    
+    Ayo keluarkan kapal baru
+    Kembangkanlah layar mimpi
+    Menuju zaman samudera berikut
+    Yang melaju lurus ke depan
+    Wahai para pelaut muda
+    Percayailah rekanmu
+    Tak perlu mengandalkan peta serta kompas
+    Dibimbing oleh sang angin
+    
+    Kami tak akan melarikan diri
+    Walaupun tersakiti oleh sesuatu
+    Dan bila darah merah tertumpah
+    Biarkan saja suatu saat itu akan menjadi kering
+    
+    Sudah berapa banyak kapal sebelum ini
+    Telah menyeberangi selat yang ada di depan mata
+    
+    Ayo keluarkan kapal baru
+    Lewati ombak yang mengamuk
+    Benua yang selama ini kita cari
+    Berada di ujung sedih ini
+    Hai, para pemegang masa depan
+    Satukan semua tenaga
+    Semua berbagi nasib hidup yang sama
+    Menuju ke cakrawala
+    
+    Ayo keluarkan kapal baru
+    Kembangkanlah layar mimpi
+    Tak perlu mengekor atau mengikuti
+    Cara para pelaut tua
+    
+    Berdiri di geladak yang sama
+    Kita pun menjadi satu
+    Sambil menikmati kebahagiaan hidup
+    Dibimbing oleh sang angin
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:25,
+    title:"Better",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Better.mp3",
+    lyrics:`Di pantai berpasir yang sepi ini
+    Ombak bergulung mendekat dengan tenang
+    Menghapus bersih jejak-jejak waktu yang
+    Dulu t'lah berlalu begitu saja
+    Kita terduduk di pemecah ombak
+    Menjulurkan kaki di atas laut
+    Terdiam begitu saja mengingat
+    Tentang musim berkilau yang t'lah lalu
+    
+    Ada hari saat kita
+    Sulit berjalan karena angin kencang
+    Ku juga ingat hari waktu kehujanan
+    Kita jadi kesulitan pulang
+    
+    Tak apa asalkan kau bisa jadi lebih bahagia
+    (Lebih banyaklah tersenyum)
+    Kesedihan hari ini pasti akan terlupakan nanti
+    Andaikan kubisa menjagamu waktu itu (ku berusaha tetapi)
+    Tak apa asalkan kamu
+    Bisa jadi diri sendiri (percaya jalanmu)
+    Bagaikan laut yang takkan berubah 'tuk s'lamanya
+    
+    Walau mau kembali ke b'lakang
+    Saat sepi menghimpit dan mengekang
+    Kita sudah tak bisa membuat lagi
+    Memori yang baru di tempat ini
+    Dunia luar yang baru nanti
+    Pasti 'kan bersinar 'tuk dirimu saja
+    Walau kekhawatiran terbayang di mataku
+    Langit biru pasti akan terlihat
+    
+    Pasti 'kan datang hari di mana mimpimu terkabul
+    (Jadi janganlah menangis)
+    S'lamat tinggal hari ini, pasti ada untuk saat itu
+    
+    Kuingin kamu berjanji satu hal padaku (janganlah pernah menyerah)
+    Majulah sesuai dengan
+    Keyakinan yang lurus itu (Pilihan jalanmu)
+    Aku pasti 'kan s'lalu mengawasimu dari jauh
+    
+    Walaupun tak dimengerti
+    Dan kamu pun bahkan disebut egois
+    Kekuatan melakukan hal yang benar bagimu
+    Itu jangan pernah kamu lupakan
+    
+    Tak apa asalkan kau bisa jadi lebih bahagia
+    (Lebih banyaklah tersenyum)
+    Kesedihan hari ini pasti akan terlupakan nanti
+    Andaikan kubisa menjagamu waktu itu (ku berusaha tetapi)
+    Tak apa asalkan kamu
+    Bisa jadi diri sendiri (percaya jalanmu)
+    Bagaikan laut yang takkan berubah 'tuk s'lamanya
+    
+    Bis pun datang mendekat
+    Sudah waktunya
+    Kita berdiri dengan bersamaan
+    Untuk yang t'rakhir kali
+    Sekali lagi peluk aku (tanpa penyesalan)
+    Selama ini kamulah orang yang paling kucinta
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:26,
+    title:"Mari Menjadi Pohon Sakura",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Mari Menjadi Pohon Sakura.mp3",
+    lyrics:`Di bawah langit warna musim semi
+    Kau akan memulai perjalanan seorang diri
+    Seperti mimpi yang pernah terlihat
+    Di depan membentang jalan yang panjang
+    Kenangan hari-hari berseragam
+    Meresap jauh ke dalam memori saat ini
+    Berubah menjadi bentuk yang baru
+    Mengawasi punggung di saat itu
+    
+    Waktu kamu menoleh khawatir
+    Dan mencoba untuk memaksakan tersenyum
+    Air mata yang jatuh di pipimu
+    Period yang dibutuhkan untuk dewasa
+    
+    Mari menjadi pohon sakura yang abadi
+    Aku tak akan bergerak selangkah pun dari sini
+    Meskipun nanti kamu tersesat dalam jalan hati
+    Ku akan berdiri agar kau mengerti cinta sejati
+    
+    Di kelas yang hangat oleh mentari
+    Masa depan yang dibicarakan teman sekelas
+    Akan kau ambil lebih dulu sekarang
+    Satu langkah lagi setelah ini
+    Tidak boleh hanya berharap pada
+    Musim di mana semua bunga akan mekar
+    Karena bunga hanya mekar setelah
+    Lewati musim dingin menggetarkan
+    
+    Di lapangan sekolah yang sepi
+    Terkadang jangan takut 'tuk pulang sendiri
+    Nantinya kamu akan bertemu
+    Dirimu yang berkilau saat kelulusan
+    
+    Mari menjadi pohon sakura yang abadi
+    Supaya bisa menjadi sebuah titik mulai
+    Walaupun semua kelopak bunga telah terbang pergi
+    Ranting ini akan mengembangkan tangan, terus menanti
+    
+    Semua orang pernah melupakan arti hidup
+    Bagaikan bunga kering yang terselip dalam hati
+    Ayo ingatlah di musim sakura mekar nanti
+    Ingatlah diriku, satu pohon itu
+    
+    Mari jadi pohon sakura yang abadi
+    Aku tak akan bergerak selangkah pun dari sini
+    Meskipun nanti kamu tersesat dalam jalan hati
+    Ku akan berdiri agar kau mengerti cinta sejati
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:27,
+    title:"Pin Heel Merah Dan Profesor",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Pin Heel Merah dan Profesor.mp3",
+    lyrics:`Wow wow wow
+    Wow wow wow
+    
+    "Kalau malam di akhir pekan masih bisa atur waktu"
+    Begitu katanya
+    Tetapi kalau memang serius
+    Tidak perlu berharap, tergantung mood
+    
+    Ajak aku, party night
+    Menari, party night (Baby)
+    Sampai pagi, party night
+    Do you wanna feel the love?
+    
+    赤い pin heel
+    Gimme your touch
+    Gimme your breath
+    Gimme your eyes
+    
+    Sambil memaksa diri
+    Gimme your kiss
+    Gimme your love
+    Untukku yang telah dewasa
+    
+    赤い pin heel
+    Gimme your touch
+    Gimme your breath
+    Gimme your eyes
+    
+    Rangkul pundak ini
+    Gimme your heart
+    Ajari aku cinta
+    Wahai engkau, profesor
+    
+    (Wow wow wow)
+    Setiap bertemu di kampus
+    Berlagak tiada apa pun, ya begitu saja
+    Kalau sampai istrimu curiga
+    Pada akhirnya pasti aku juga repot
+    
+    Bermain, sexy night
+    Sekali saja, sexy night (Baby)
+    Berbahaya, sexy night
+    Do you wanna hold me tight?
+    
+    Brand new pin heel
+    Gimme your touch
+    Gimme your breath
+    Gimme your eyes
+    
+    Kuingin mencoba
+    Gimme your kiss
+    Gimme your love
+    Dengan eros dan feromon
+    
+    Brand new pin heel
+    Gimme your touch
+    Gimme your breath
+    Gimme your eyes
+    
+    Lebih dekat lagi
+    Gimme your heart
+    Beda dengan di kelas
+    Nakalnya kau profesor
+    
+    Wow wow wow
+    Wow wow wow
+    
+    赤い pin heel
+    Gimme your touch
+    Gimme your breath
+    Gimme your eyes
+    
+    Sambil memaksa diri
+    Gimme your kiss
+    Gimme your love
+    Untukku yang telah dewasa
+    
+    赤い pin heel
+    Gimme your touch
+    Gimme your breath
+    Gimme your eyes
+    
+    Rangkul pundak ini
+    Gimme your heart
+    Ajari aku cinta
+    Wahai engkau, profesor
+    
+    Wow wow wow
+    Wow wow wow
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:28,
+    title:"Aitakatta - Ingin Bertenu",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Ingin Bertemu.mp3",
+    lyrics:`会いたかった 会いたかった
+    会いたかった yes!
+    会いたかった 会いたかった
+    会いたかった yes!
+    Denganmu
+    
+    Bersepeda kumenanjaki bukit itu
+    Sekuat tenaga ku kayuh pedalnya
+    Angin pun mulai menghembus kemejaku
+    Ku m'rasa masih kurang cepat
+    
+    Akhirnya kusadari
+    Perasaan sebenarnya
+    Ingin jalani sejujurnya
+    Hanya di jalan ini ku akan terus berlari
+    
+    Jika kusuka, 'kan kukatakan suka
+    Tak kututupi, kukatakan sejujurnya
+    Jika kusuka, 'kan kukatakan suka
+    Dari hatiku terbuka kukatakan
+    会いたかった 会いたかった
+    会いたかった yes!
+    会いたかった 会いたかった
+    会いたかった yes!
+    Denganmu
+    
+    Peluh mengalir di wajahku, tak kuseka
+    Aku ingin tampil apa adanya
+    Di bawah cah'ya pohon-pohon
+    Jalan pintas menuju musim panas
+    
+    Tak pandai ungkapkan
+    Dalam kata-kata
+    Lurus kujalani hidupku
+    Dengan caraku ku akan terus berlari
+    
+    Kamu berharga lebih dari siapa pun
+    Walau kau tolak, tak akan kusesali
+    Kamu berharga lebih dari siapa pun
+    Tadinya kuingin ungkapkan rasa ini
+    Jika kusuka, 'kan kukatakan suka
+    Tak kututupi, kukatakan sejujurnya
+    Jika kusuka, 'kan kukatakan suka
+    Dari hatiku terbuka kukatakan
+    
+    La-la-la-la-la, la-la-la-la-la-la-la
+    La-la-la-la-la, la-la-la-la-la-la-la
+    La-la-la-la-la, la-la-la-la-la-la-la
+    La-la-la-la-la, la-la-la-la-la-la-la
+    
+    会いたかった 会いたかった
+    会いたかった yes!
+    会いたかった 会いたかった
+    会いたかった yes!
+    Denganmu
+    
+    会いたかった
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:29,
+    title:"Green Flash",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Green Flash.mp3",
+    lyrics:`Dari menangis di pojok sendirian
+    Pergilah menangis di tengah kerumunan
+    Aliran tangis yang mengaburkan kota
+    Kerumunan itu 'kan baik kepadamu
+    
+    Walau kutahu perpisahan makin dekat
+    Tapi entah kenapa jadi terasa sakit
+    Kamu juga simpan rasa yang sama
+    Kamu tak akui rasa ini, feel low
+    
+    Gaya sok kuat walau terlihat dengan jelas
+    Suara yang tenggelam pun terdengar, love you!
+    Walau terluka dan terasa sakit
+    Tapi 'kan menjadi kuat (Ah!)
+    
+    Sebelum sang senja berubah jadi malam
+    Tinggalkanlah kesedihanmu di hari ini
+    Bolehkan aku sedikit mampir di jalan pulang
+    Mungkin akan ada hal yang baik di esok hari
+    
+    Jika menoleh ku jadi kesepian
+    Hadap ke depan dan mulailah melangkah
+    Walau jejak kaki akhirnya akan hilang
+    Bayang rasa sesal itu tak akan hilang
+    
+    Di film lama Perancis yang dulu kulihat
+    Di dalam satu ceritanya sempat dibahas
+    Di saat sang mentari terbenam
+    Ada kilau berwarna hijau di saat terakhir
+    
+    Kalau melihat itu 'kan jadi bahagia
+    Terdengar keren ya, goodbye, miss you!
+    Jadi sedih, ingin bertemu
+    Dan terus menatap langit
+    
+    Sebelum sang senja berubah jadi malam
+    Ku akan ingat hal yang terjadi hari ini
+    Akan kupilah yang kubawa ke hari esok
+    Ayolah berjalan lebih lambat menuju rumah
+    
+    Air mata yang jatuh dengan deras itu
+    Akan bersihkan hati milikmu itu
+    Mari basuh virus cinta
+    Yang hanya akan mengundang rasa sakit itu
+    
+    Berapa kali pun kau jadi patah hati
+    Pasti 'kan bertemu dengan yang baru
+    Jangan kalah dari kerisauan
+    Just get stronger
+    
+    Sebelum sang senja berubah jadi malam
+    Tinggalkanlah kesedihanmu di hari ini
+    Bolehkan aku sedikit mampir di jalan pulang
+    Mungkin akan ada hal yang baik di esok hari
+    
+    Andai dirimu sedikit lebih kuat
+    Ya, pasti dirimu 'kan melihat
+    Dirimu akan lihat kebahagiaan
+    Green flash
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:30,
+    title:"Kita tak Akan Biarkan Mimpi itu Mati",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Kita tak Akan Biarkan Mimpi itu Mati.mp3",
+    lyrics:`Terhanyut di tengah samudera manusia, ah
+    Entah sejak kapan jalan hidup milikku menghilang
+    Ke mana hidup kita harus mengarah
+    Langit begitu gelap tak berbintang
+    
+    Duduk di cafe sampai semalam suntuk
+    Kita membuka peta masa depan, sahabatku
+    
+    Kita tak akan biarkan mimpi itu mati
+    Jangan sampai menyerah!
+    Sekali lagi rasakan detak jantung meninggi
+    
+    Kita tak akan biarkan mimpi itu mati
+    Melajulah ke depan!
+    Bila kau percaya ada hari esok, 'kan ada jalan
+    
+    Daratan luas yang terkubur oleh aspal, ya
+    Kota dan bangunan tempat aku sekarang tersesat
+    Di mana tempat sang matahari terbit
+    Tangan ku angkat, langit tanpa sinar
+    
+    Meminum kopi yang bahkan sudah dingin
+    Malam dengan pembicaraan panas masa muda
+    
+    Kita tak akan lupakan mimpi itu pasti
+    Ayo, sekarang bangkitlah!
+    Harapan yang membara di dalam hati bakarlah!
+    
+    Kita tak akan lupakan mimpi itu pasti
+    Ayo, sekarang ingatlah!
+    Menuju garis cakrawala membentang, 'kan jadi jalan
+    
+    Di tengah kerumunan aku akan berbalik
+    Tak apa mulai berjalan sendiri
+    Dengan bulat hati ke mana saja
+    Ah, melangkah!
+    
+    Kita tak akan lupakan mimpi itu pasti
+    Ayo, sekarang bangkitlah!
+    Harapan yang membara di dalam hati, bakarlah!
+    
+    Kita tak akan lupakan mimpi itu pasti
+    Ayo, sekarang ingatlah!
+    Walau jalan itu sangat jauh seperti ini
+    
+    Kita tak akan biarkan mimpi itu mati
+    Janganlah kau menyerah!
+    Sekali lagi rasakan detak jantung meninggi
+    
+    Kita tak akan biarkan mimpi itu mati
+    Melajulah ke depan!
+    Bila kau percaya ada hari esok, 'kan ada jalan
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:31,
+    title:"Jiwaru Days",
+    setlist:"Mahagita Vol. 2",
+    cover:"mg2.jpg",
+    audio:"Jiwaru Days.mp3",
+    lyrics:`Sesungguhnya, ku ingin kamu terus ada di sampingku
+    Tetapi aku tak bisa menghentikanmu
+    Tiap kali bertatapan, malah jadi makin sedih
+    Seketika memori pun ジワる days
+    
+    Dalam angin yang masih berhembus dingin
+    Ketika menemukan kuncup bunga sakura
+    Ku jadi tahu waktunya telah tiba
+    Musim semi perpisahan kita
+    
+    Setelah lewati kesedihan (entah kapan)
+    Manusia 'kan menyadari arti dari sebuah kebaikan
+    
+    Jikalau air mata berlinang dari kedua matamu
+    Walau ada di belahan dunia mana pun
+    Ku pasti datang padamu dengan sekuat tenagaku
+    Kar'na itu, kamu tidak perlu merasa risau
+    
+    Pada akhirnya, kamu telah menemukan impianmu
+    Keluarkan keb'ranian dan ayo melangkah
+    Walau bila kamu pergi, pasti 'kan sepi
+    Someday, mari kita bertemu lagi
+    Love you, I say goodbye, my dearest
+    
+    Jalan menuju stasiun yang menanjak
+    Berapa kali kita lewati berdua?
+    Walaupun bunga sakura berguguran
+    Seakan tidak ada hubungannya
+    
+    Ku yakin kau ingin coba lalui (temukanlah)
+    Jalan yang berbeda dibanding dengan yang kemarin
+    
+    Sebenarnya, aku sudah mengetahui sejak lama
+    Bahwa kamu sering khawatir sendirian
+    Tapi jawabannya itu harus kaucari sendiri
+    Karenanya, aku berpura-pura tidak sadari
+    
+    Jika kau sudah memutuskan jalan hidupmu yang baru
+    Aku pasti 'kan melepasmu dengan senyum
+    Tak pernah sesali hari kita bertemu
+    Thank you sampai dengan hari ini
+    
+    Walau yang terpenting adalah kau bahagia
+    Ku sangat mengerti hal itu
+    Akan tetapi pemandangan yang aku kenal bisa jadi sangat sedih
+    Pelan-pelan terasa, yeah
+    
+    Jikalau air mata berlinang dari kedua matamu
+    Walau ada di belahan dunia mana pun
+    Ku pasti datang padamu dengan sekuat tenagaku
+    Kar'na itu, kamu tidak perlu merasa risau
+    
+    Pada akhirnya, kamu telah menemukan impianmu
+    Keluarkan keb'ranian dan ayo melangkah
+    Walau bila kamu pergi, pasti 'kan sepi
+    Someday, mari kita bertemu lagi
+    Love you, I say goodbye, my dearest
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:32,
+    title:"Rapsodi",
+    setlist:"Rapsodi",
+    cover:"r.jpg",
+    audio:"Rapsodi.mp3",
+    lyrics:`Kulihat ada yang bersinar
+    Di kedua bola matamu (oh, Kasihku)
+    Kaubuat malam gelap ini jadi penuh cahaya
+    Terang kilau pesona
+    
+    Kasih, andai anganku bersuara
+    Dia 'kan bernyanyi
+    Rapsodi indah yang 'kan bermuara
+    Di fajar hati
+    
+    Kelingking kita berjanji
+    Jari manis jadi saksi bahagia
+    Hingga sang bumi
+    Enggan berputar lagi
+    
+    Kaubuat aku sempurna
+    Saat kau berkata iya (oh, Kasihku)
+    Kauizinkanku berlaga mengarungi dunia (mengarungi dunia)
+    Di sisimu s'lamanya
+    
+    Kasih, andai anganku bersuara
+    Dia 'kan bernyanyi
+    Rapsodi indah yang 'kan bermuara
+    Di fajar hati
+    
+    Kelingking kita berjanji
+    Jari manis jadi saksi bahagia
+    Hingga sang bumi
+    Tak berputar lagi
+    
+    Kita saling bersandar
+    Hingga bumi tak berputar
+    Cinta kita takkan pudar
+    (S'lamanya) selamanya
+    
+    Kasih, dengar anganku bersuara di fajar hati
+    Kelingking kita berjanji
+    Jari manis jadi saksi bahagia
+    'Tuk selamanya
+    
+    (Kasih) Kasih, andai anganku bersuara
+    Dia 'kan bernyanyi
+    Rapsodi indah yang 'kan bermuara
+    Di fajar hati
+    
+    Kelingking kita berjanji
+    Jari manis jadi saksi bahagia
+    Hingga sang bumi
+    Tak berputar lagi
+    
+    Kasih, andai anganku bersuara
+    Dia 'kan bernyanyi (di sisiku s'lamanya)
+    Rapsodi indah yang 'kan bermuara
+    Di fajar hati
+    
+    Kelingking kita berjanji
+    Jari manis jadi saksi bahagia
+    Hingga sang bumi
+    Enggan berputar lagi
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:33,
+    title:"Sweet & Bitter",
+    setlist:"Mahagita Vol. 2",
+    cover:"pd.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:`Hey hey pilih yang mana, cokelat?
+    Lihat di dalam kotak coklat yang tersusun
+    Bagaikan permata yang berkilau
+    
+    Hey hey pilih yang mana, cokelat?
+    Hanya sebutir saja yang berisi pesan
+    Dari diriku untuk dirimu
+    
+    Pada saat meleleh di mulutmu
+    P'rasaanku kan tersampaikan
+    Karna aku malu
+    Tak mampu kuungkap dalam kata
+    
+    Seperti ramuan yang sangat rahasia
+    Hanya dapat dimengerti yang berkepentingan
+    Pengakuan cinta agar
+    Tidak disadari oleh sekelilingku
+    
+    Cinta itu
+    Meskipun begitu menyenangkan
+    Mengapa dada ini
+    
+    Jadi terasa menyesakkan
+    Manis namun sedikit pahit
+    
+    Hey ini bagaimana, cokelat?
+    Rasakan denyut jantung yang berdebar-debar
+    Persembahan dari romantisme
+    
+    Hey ini bagaimana, cokelat?
+    Meskipun terlihat sama
+    Namun di dalamnya begitu berbeda
+    " I love you "
+    
+    Tentu saja aku pasti
+    Sudah tau jelas tentang seleramu
+    Selalu menambahkan susu dan gula
+    Ke dalam kopi
+    Selalu
+    
+    Seperti anak kecil
+    Kau tidak bisa memakan yang terlalu pahit kan?
+    Meskipun aku mengerti
+    Kuingin kamu memilihnya serius
+    
+    Hanya dengan kebanyakan kakao
+    Di dalamnya pasti jadi kan langsung
+    
+    Ingin menutup kedua mata
+    Pahamilah rasa pahitnya
+    
+    Hey hey pilih yang mana, cokelat?
+    Lihat di dalam kotak coklat yang tersusun
+    Bagaikan permata yang berkilau
+    
+    Hey hey pilih yang mana, cokelat?
+    Hanya sebutir saja yang berisi pesan
+    Dari diriku untuk dirimu
+    
+    Hey hey pilih yang mana, cokelat?
+    Dari awalnya pastinya kau sudah taukan
+    Satu butir yang ada di ujung
+    
+    Hey hey pilih yang mana, cokelat?
+    Tak hanya manis saja
+    Cobalah kamu uji diriku dengan berdebar debar
+    
+    Cokelat yang pahit berarti I love you
+    
+    Sumber: Musixmatch`
+  },
+  {
+    id:34,
+    title:"Bunga Sakuraku",
+    setlist:"Mahagita Vol. 2",
+    cover:"pd.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:``
+  },
+  {
+    id:35,
+    title:"Bunga Sakuraku",
+    setlist:"Mahagita Vol. 2",
+    cover:"pd.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:``
+  },
+  {
+    id:36,
+    title:"Bunga Sakuraku",
+    setlist:"Mahagita Vol. 2",
+    cover:"pd.jpg",
+    audio:"Bersamamu.mp3",
+    lyrics:``
+  },
+];
+
+function loadList(filteredSongs = songs) {
+  const list = document.getElementById("songList");
+  list.innerHTML = "";
+
+  filteredSongs.forEach(song => {
+    list.innerHTML += `
+      <div class='song-card' onclick='openDetail(${song.id})'>
+        <img src='${song.cover}'>
+        <div class='song-info'>
+          <div class='song-title'>${song.title}</div>
+          <div style='color:#777'>Setlist: ${song.setlist}</div>
+        </div>
+        <div class='arrow'>›</div>
+      </div>
+    `;
+  });
+
+  // Jika hasil kosong
+  if (filteredSongs.length === 0) {
+    list.innerHTML = `
+      <p style="text-align:center; color:#777; margin-top:20px;">
+        ❌  Maaf ,  Yang Kamu Cari tidak Tersedia
+      </p>
+    `;
+  }
+}
+
+/* ===== SEARCH FUNCTION OPTIMAL ===== */
+document.getElementById("searchInput").addEventListener("input", function () {
+  const keyword = this.value.toLowerCase().trim();
+
+  const result = songs.filter(song =>
+    song.title.toLowerCase().includes(keyword) ||
+    song.setlist.toLowerCase().includes(keyword)
+  );
+
+  loadList(result);
+});
+
+/* ===== DETAIL PAGE ===== */
+function openDetail(id) {
+  const s = songs.find(x => x.id === id);
+
+  document.getElementById("listPage").style.display = "none";
+  document.getElementById("detailPage").style.display = "block";
+
+  document.getElementById("dCover").src = s.cover;
+  document.getElementById("dTitle").innerText = s.title;
+  document.getElementById("dSetlist").innerText = "Setlist: " + s.setlist;
+  document.getElementById("dAudio").src = s.audio;
+  document.getElementById("dAudio").load();  // ← FIX Audio tidak jalan
+  document.getElementById("dLyrics").innerText = s.lyrics;
+}
+
+/* ===== BACK ===== */
+function backToList() {
+  document.getElementById("detailPage").style.display = "none";
+  document.getElementById("listPage").style.display = "block";
+
+  const audio = document.getElementById("dAudio");
+  audio.pause();            // Stop audio saat kembali
+  audio.currentTime = 0;
+}
+
+loadList();
+
+// Navbar
+const hamburger = document.querySelector(".ri-menu-3-line")
+const menu = document.querySelector(".menu")
+
+hamburger.addEventListener("click", () => {
+  menu.classList.toggle("menu-active");
+});
+
+window.onscroll = () => {
+  menu.classList.remove("menu-active");
+}
+
+//scrollUp
+const scrollUp = document.querySelector(".scroll-up");
+
+window.onscroll = () => {
+  if (window.scrollY > 150) {scrollUp.classList.add("scroll-active");
+  } else {scrollUp.classList.remove("scroll-active");
+  }
+};
+
+//search
+const searchFab = document.getElementById("floatingSearch");
+const popup = document.getElementById("miniSearchPopup");
+const searchInput = document.getElementById("miniSearchInput");
+const resultBox = document.getElementById("miniSearchResults");
+
+// Perbaikan #1: Ambil data lagu (termasuk cover)
+const songData = songs.map(song => ({
+  id: song.id,
+  title: song.title,
+  setlist: song.setlist,
+  cover: song.cover // <-- TAMBAHKAN INI
+}));
+
+// Buka popup
+searchFab.onclick = () => {
+  popup.style.display = "block";
+  searchInput.focus();
+  resultBox.innerHTML = ""; // Bersihkan hasil sebelumnya saat popup dibuka
+};
+
+// Tutup popup bila klik luar
+document.addEventListener("click", (e) => {
+  if (!popup.contains(e.target) && !searchFab.contains(e.target)) {
+    popup.style.display = "none";
+    searchInput.value = "";
+    resultBox.innerHTML = "";
+  }
+});
+
+// Perbaikan #2: Ketika mengetik, filter dan tampilkan hasil
+searchInput.oninput = () => {
+  let val = searchInput.value.toLowerCase().trim();
+  resultBox.innerHTML = "";
+
+  if (val.length === 0) {
+    return; // Tidak tampilkan apa-apa jika input kosong
+  }
+
+  // Filter lagu berdasarkan judul atau setlist
+  let filtered = songData.filter(item =>
+    item.title.toLowerCase().includes(val) || 
+    item.setlist.toLowerCase().includes(val) // Memungkinkan pencarian berdasarkan Setlist
+  );
+
+  // Jika hasil filter kosong
+  if (filtered.length === 0) {
+      resultBox.innerHTML = `<li style="cursor:default; color:#999; justify-content:center;">Tidak ditemukan</li>`;
+  } else {
+      filtered.forEach(item => {
+        let li = document.createElement("li");
+        
+        // Perbaikan #3: Tambahkan style inline dan tag <img>
+        // ================= MULAI PERUBAHAN =================
+        li.style.display = 'flex'; // Mengatur layout agar gambar & teks sejajar
+        li.style.alignItems = 'center';
+        li.style.gap = '10px'; // Memberi jarak antara gambar dan teks
+
+        li.innerHTML = `
+          <img src="${item.cover}" alt="Cover" style="width:40px; height:40px; border-radius:6px; object-fit:cover; flex-shrink:0;">
+          <div>
+            <div style="font-weight:500;">${item.title}</div>
+            <div style="font-size:12px; color:#888;">Setlist: ${item.setlist}</div>
+          </div>
+        `;
+        // ================= AKHIR PERUBAHAN =================
+        
+        resultBox.appendChild(li);
+
+        // Perbaikan #3: Ketika hasil diklik, panggil fungsi openDetail()
+        li.onclick = () => {
+          openDetail(item.id);
+          
+          // Setelah membuka detail, tutup popup dan bersihkan input
+          popup.style.display = "none";
+          searchInput.value = "";
+          resultBox.innerHTML = "";
+        };
+      });
+  }
+};
+</script>
+</body>
+</html>

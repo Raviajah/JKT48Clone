@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JKT48 News</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- font poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- remix icon -->
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet" />
+  <!-- favicon -->
+    <link rel="shortcut icon" href="logo.jpg" type="image/x-icon" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: #f1f1f1;
+    }
+    /* navbar */
+.logo h1 {
+  color: #fefefe;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.logo span {
+  color: rebeccapurple;
+}
+.container {
+  width: 80%;
+  margin-inline: auto;
+}
+
+@media screen and (max-width: 992px) {
+  .container {
+    width: 90%;
+  }
+}
+
+.navbar {
+  padding: 20px 0px 20px 0px;
+}
+
+.navbar-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-box .menu {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar-box .menu li {
+  list-style-type: none;
+}
+
+.navbar-box .menu li a {
+  transition: all .2s ease-in-out;
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+.navbar-box .menu li a:hover {
+  border-bottom: 3px solid rebeccapurple;
+}
+
+.navbar-box .ri-menu-3-line {
+  display: none;
+  font-weight: bold;
+}
+@media (max-width: 476px) {
+  .navbar-box .menu h2 {
+    align-items: center;
+    display: block;
+    color: rebeccapurple;
+    font-size: 33px;
+  }
+}
+@media (min-width: 477px) {
+  .navbar-box .menu h2 {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-box .ri-menu-3-line {
+  display: block;
+  display: flex;
+  position: fixed;
+  top: 20px;
+  right: 14px;
+  z-index: 2;
+  background-color: rebeccapurple;
+  color: white;
+  border: none;
+  padding: 10px 10px;
+  font-size: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+  
+  .navbar-box .menu .ri-bar-chart-horizontal-line {
+    align-items: center;
+    font-weight: bold;
+    font-size: 33px;
+    margin-right: 15px;
+  }
+  .navbar-box .menu {
+   position: fixed;
+   z-index: 2;
+   top: -100%; 
+   left: 50%;
+   transform: translateX(-50%);
+   flex-direction: column;
+   text-align: center;
+   background-color: #f1f1f1; /* f1f1f1 */
+   width: 100%;
+   gap: 25px;
+   padding: 40px 0 40px 0;
+   transition: all 0.4s ease-in-out;
+   opacity: 0;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .navbar-box .menu.menu-active {
+  transition: all 0.5s ease-in-out;
+  top: -20px;
+  opacity: 1;
+  }
+  .navbar-box .menu li a {
+    width: 100%;
+    border-bottom: 4px solid rebeccapurple;
+    color: rebeccapurple;
+    font-weight: 800;
+    font-size: 20px;
+  }
+  .navbar-box .menu li a:hover {
+    color: white;
+    background-color: rebeccapurple;
+    border-radius: 10px;
+    padding: 0 180px;
+  }
+}
+/* navbar */
+    
+    .news-container { 
+      padding: 10px 10px;
+    }
+    @media (min-width: 768px) {
+     .news-container { 
+       padding: 50px 100px;
+     }
+    }
+    .news-card {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+      padding: 20px 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .news-card:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .news-logo img { 
+      width: 60px; 
+      height: 60px; 
+      object-fit: contain; 
+    }
+    .news-content { 
+      margin-left: 15px; 
+    }
+    .news-content h3 { 
+      margin: 0; 
+      font-size: 16px; 
+      color: #111; 
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .news-time { 
+      color: #777; 
+      font-size: 12px; 
+      margin-top: 3px; 
+      margin-bottom: 5px;
+    }
+    .news-tag {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      background: #fce7e7;
+      color: #d71920;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- navbar -->
+    <div class="navbar">
+      <div class="container">
+        <div class="navbar-box">
+          <div class="logo" data-aos="fade-right" data-aos-duration="800">
+            <h1>JKT<span>48</span></h1>
+          </div>
+          <ul class="menu">
+            <h2><i class="ri-bar-chart-horizontal-line"></i>Sidebar</h2>
+            <li>
+              <a href="#beranda">Beranda</a>
+            </li>
+            <li>
+              <a href="news.html">News</a>
+            </li>
+            <li>
+              <a href="member.html">Member</a>
+            </li>
+            <li>
+              <a href="schedule.html">Schedule</a>
+            </li>
+            <li>
+              <a href="lagu.html">Music</a>
+            </li>
+            <li>
+              <a href="#kontak">Kontak</a>
+            </li>
+          </ul>
+          
+          <!-- hamburger -->
+          <i class="ri-menu-3-line ri-2x"></i>
+        </div>
+      </div>
+    </div>
+    <!-- navbar -->
+  <div class="news-container" id="newsContainer"></div>
+
+  <script src="news.js"></script>
+  <script>
+    const container = document.getElementById("newsContainer");
+
+    newsList.forEach(news => {
+      const card = document.createElement("div");
+      card.className = "news-card";
+      card.innerHTML = `
+        <div class="news-logo">
+          <img src="${news.image}" alt="logo">
+        </div>
+        <div class="news-content">
+          <h3>${news.title}</h3>
+          <div class="news-time">${news.time}</div>
+          <div class="news-tag">${news.tag}</div>
+        </div>
+      `;
+      // ketika diklik, simpan ID ke localStorage lalu pindah ke detail.html
+      card.addEventListener("click", () => {
+        localStorage.setItem("selectedNewsId", news.id);
+        window.location.href = "news-detail.html";
+      });
+      container.appendChild(card);
+    });
+    
+    const hamburger = document.querySelector(".ri-menu-3-line")
+    const menu = document.querySelector(".menu")
+
+    hamburger.addEventListener("click", () => {
+      menu.classList.toggle("menu-active");
+    });
+
+    window.onscroll = () => {
+      menu.classList.remove("menu-active");
+    }
+    
+  </script>
+</body>
+</html>
